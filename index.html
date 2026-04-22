@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In</title>
+
+    <!-- Cormorant Garamond: refined serif for the heading -->
+    <!-- DM Sans: clean, neutral body font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* =============================================
+           DESIGN TOKENS — monochrome only
+        ============================================= */
+        :root {
+            --white:        #ffffff;
+            --bg:           #f5f5f3;
+            --surface:      #ffffff;
+            --border:       #e0e0e0;
+            --border-dark:  #b0b0b0;
+            --text:         #1a1a1a;
+            --text-muted:   #888;
+            --error:        #c0392b;
+            --success:      #2c7a2c;
+        }
+
+        /* =============================================
+           RESET & BASE
+        ============================================= */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+            background-color: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        /* =============================================
+           CARD
+        ============================================= */
+        .card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 400px;
+            padding: 52px 44px 44px;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 24px rgba(0, 0, 0, 0.06);
+            animation: fadeUp 0.5s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =============================================
+           HEADING BLOCK
+        ============================================= */
+        .heading {
+            margin-bottom: 36px;
+        }
+
+        .heading h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 2.4rem;
+            line-height: 1;
+            letter-spacing: -0.5px;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.2px;
+        }
+
+        /* =============================================
+           FORM FIELDS
+        ============================================= */
+        .field {
+            margin-bottom: 20px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .field-wrap {
+            position: relative;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 13px 48px 13px 14px;
+            border: 1px solid var(--border);
+            border-radius: 0;
+            background: transparent;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .field input::placeholder {
+            color: #ccc;
+        }
+
+        .field input:focus {
+            border-color: var(--text);
+        }
+
+        .field input.invalid {
+            border-color: var(--error);
+        }
+
+        .field input.valid {
+            border-color: var(--border-dark);
+        }
+
+        /* Password toggle button */
+        .toggle-btn {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.2s;
+            padding: 0;
+        }
+
+        .toggle-btn:hover {
+            color: var(--text);
+        }
+
+        /* =============================================
+           SUBMIT BUTTON
+        ============================================= */
+        .submit-btn {
+            width: 100%;
+            margin-top: 8px;
+            padding: 14px;
+            background: var(--text);
+            color: var(--white);
+            border: 1px solid var(--text);
+            border-radius: 0;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: var(--white);
+            color: var(--text);
+        }
+
+        .submit-btn:active {
+            opacity: 0.85;
+        }
+
+        /* =============================================
+           STATUS MESSAGE
+        ============================================= */
+        .status {
+            margin-top: 18px;
+            font-size: 12px;
+            letter-spacing: 0.3px;
+            padding: 11px 14px;
+            border-left: 2px solid transparent;
+            opacity: 0;
+            transform: translateY(4px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .status.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .status.success {
+            border-color: var(--success);
+            color: var(--success);
+            background: rgba(44, 122, 44, 0.05);
+        }
+
+        .status.error {
+            border-color: var(--error);
+            color: var(--error);
+            background: rgba(192, 57, 43, 0.05);
+        }
+
+        /* =============================================
+           SHAKE ANIMATION
+        ============================================= */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%       { transform: translateX(-5px); }
+            40%       { transform: translateX(5px); }
+            60%       { transform: translateX(-3px); }
+            80%       { transform: translateX(3px); }
+        }
+
+        .shake { animation: shake 0.35s ease; }
+
+        /* =============================================
+           FOOTER NOTE
+        ============================================= */
+        .footnote {
+            margin-top: 28px;
+            font-size: 11px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+
+        <div class="heading">
+            <h1>Sign in.</h1>
+            <p>Enter your credentials to continue.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+            <!-- Username -->
+            <div class="field">
+                <label for="username">Username</label>
+                <div class="field-wrap">
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="your username"
+                        autocomplete="username"
+                        spellcheck="false"
+                        required
+                    >
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="field-wrap">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                    <button type="button" class="toggle-btn" id="toggleBtn" onclick="togglePassword()">
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Sign In</button>
+
+        </form>
+
+        <!-- Feedback message -->
+        <div class="status" id="statusMsg" role="alert" aria-live="polite"></div>
+
+        <p class="footnote">Demo: admin / 123456</p>
+
+    </div>
+
+    <script>
+
+        /* ----------------------------------------
+           CONSTANTS
+        ---------------------------------------- */
+
+        const MIN_USERNAME_LEN = 3;
+        const MIN_PASSWORD_LEN = 6;
+
+        /** Hardcoded demo credentials — never do this in production */
+        const VALID = { username: 'admin', password: '123456' };
+
+        /* ----------------------------------------
+           STATE
+        ---------------------------------------- */
+        let passwordVisible = false;
+        let hideStatusTimer = null;
+
+        /* ----------------------------------------
+           DOM REFERENCES
+        ---------------------------------------- */
+        const usernameEl = document.getElementById('username');
+        const passwordEl = document.getElementById('password');
+        const toggleBtn  = document.getElementById('toggleBtn');
+        const card       = document.getElementById('card');
+        const statusEl   = document.getElementById('statusMsg');
+
+        /* ----------------------------------------
+           FUNCTIONS
+        ---------------------------------------- */
+        
+        function togglePassword() {
+            passwordVisible = !passwordVisible;
+            passwordEl.type       = passwordVisible ? 'text' : 'password';
+            toggleBtn.textContent = passwordVisible ? 'Hide' : 'Show';
+        }
+
+        function showStatus(msg, isSuccess) {
+            clearTimeout(hideStatusTimer);
+
+            statusEl.textContent = msg;
+            statusEl.className   = `status ${isSuccess ? 'success' : 'error'} visible`;
+
+            /* Shake the card on error for tactile feedback */
+            if (!isSuccess) {
+                card.classList.add('shake');
+                card.addEventListener('animationend', () => card.classList.remove('shake'), { once: true });
+            }
+
+            hideStatusTimer = setTimeout(() => statusEl.classList.remove('visible'), 4000);
+        }
+
+        function setFieldValidity(el, isValid) {
+            el.classList.toggle('valid',   isValid);
+            el.classList.toggle('invalid', !isValid);
+        }
+
+        function checkCredentials(username, password) {
+            return username === VALID.username && password === VALID.password;
+        }
+
+        /* ----------------------------------------
+           LIVE VALIDATION — runs as the user types
+        ---------------------------------------- */
+
+        usernameEl.addEventListener('input', function () {
+            const val = this.value.trim();
+            if (val.length > 0) setFieldValidity(this, val.length >= MIN_USERNAME_LEN);
+            else this.classList.remove('valid', 'invalid');
+        });
+
+        passwordEl.addEventListener('input', function () {
+            if (this.value.length > 0) setFieldValidity(this, this.value.length >= MIN_PASSWORD_LEN);
+            else this.classList.remove('valid', 'invalid');
+        });
+
+        /* ----------------------------------------
+           FORM SUBMISSION
+        ---------------------------------------- */
+
+        document.getElementById('loginForm').addEventListener('submit', function (e) {
+            e.preventDefault(); /* Prevent default browser page reload */
+
+            const username = usernameEl.value.trim();
+            const password = passwordEl.value;
+
+            /* Guard: empty fields */
+            if (!username || !password) {
+                showStatus('Please fill in all fields.', false);
+                return;
+            }
+
+            /* Guard: minimum username length */
+            if (username.length < MIN_USERNAME_LEN) {
+                showStatus(`Username must be at least ${MIN_USERNAME_LEN} characters.`, false);
+                return;
+            }
+
+            /* Guard: minimum password length */
+            if (password.length < MIN_PASSWORD_LEN) {
+                showStatus(`Password must be at least ${MIN_PASSWORD_LEN} characters.`, false);
+                return;
+            }
+
+            /* Credential check */
+            if (checkCredentials(username, password)) {
+                showStatus('Login successful. Redirecting...', true);
+                setTimeout(() => alert('Redirecting to dashboard...'), 2000);
+            } else {
+                showStatus('Incorrect username or password.', false);
+            }
+        });
+
+        /* ----------------------------------------
+           INIT — focus the first field on load
+        ---------------------------------------- */
+        document.addEventListener('DOMContentLoaded', () => usernameEl.focus());
+    </script>
+</body>
+</html>
